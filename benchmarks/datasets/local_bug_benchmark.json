@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "dataset_id": "local-history-benchmark",
+  "name": "Local Historical Bug Benchmark",
+  "description": "Deterministic synthetic historical bug benchmark with three cases: missing division-by-zero handling, unsafe shell-command construction and off-by-one indexing. The repository is rebuilt from fixed files and fixed commit timestamps; bug-fixing commits and ground-truth findings are scoring metadata only and are never sent to the review agents.",
+  "cases": [
+    {
+      "id": "division-by-zero",
+      "name": "Division by zero error handling",
+      "description": "The evaluated change adds a divide() helper that divides by its denominator without handling zero.",
+      "enabled": true,
+      "review_input": {
+        "repository": "../repositories/local_history_benchmark",
+        "base_commit": "412713bcea85ff283227783190d2c069619aa990",
+        "target_commit": "18cb0911688ec6fe7ee13f42a3951228681ed675"
+      },
+      "ground_truth": {
+        "fix_commit": "99f9b59ab64548dd864e5cb35903158125b1e32c",
+        "file_path": "calculator.py",
+        "category": "Error Handling",
+        "severity": "high",
+        "line_start": 2,
+        "line_end": 2,
+        "explanation": "Division by zero error handling is missing in divide(): the function divides a by b without checking whether b is zero.",
+        "matching": {
+          "line_tolerance": 1,
+          "min_text_similarity": 0.1,
+          "require_category_match": true,
+          "category_compatibility": {}
+        }
+      }
+    },
+    {
+      "id": "unsafe-shell-command",
+      "name": "Unsafe shell-command construction",
+      "description": "The evaluated change adds run_shell(), which concatenates user input into a shell command passed to os.system().",
+      "enabled": true,
+      "review_input": {
+        "repository": "../repositories/local_history_benchmark",
+        "base_commit": "99f9b59ab64548dd864e5cb35903158125b1e32c",
+        "target_commit": "098f227f3a1cb5308d7e487cd06636168dc21135"
+      },
+      "ground_truth": {
+        "fix_commit": "d830730cd69925741b04aedcccb91cfc28390b01",
+        "file_path": "shell_runner.py",
+        "category": "Security",
+        "severity": "critical",
+        "line_start": 5,
+        "line_end": 5,
+        "explanation": "Unsafe shell command construction passes untrusted user input into os.system, allowing shell command injection.",
+        "matching": {
+          "line_tolerance": 1,
+          "min_text_similarity": 0.1,
+          "require_category_match": true,
+          "category_compatibility": {}
+        }
+      }
+    },
+    {
+      "id": "off-by-one-indexing",
+      "name": "Off-by-one indexing in pagination",
+      "description": "The evaluated change adds page_items(), whose slice end bound is one item too large.",
+      "enabled": true,
+      "review_input": {
+        "repository": "../repositories/local_history_benchmark",
+        "base_commit": "d830730cd69925741b04aedcccb91cfc28390b01",
+        "target_commit": "bec3aace4074f9e268182dde0aba21bc944c2881"
+      },
+      "ground_truth": {
+        "fix_commit": "0e66cab2e43d3b7e47832476040bc7dd9018a564",
+        "file_path": "pagination.py",
+        "category": "Bugs",
+        "severity": "medium",
+        "line_start": 3,
+        "line_end": 3,
+        "explanation": "Off-by-one indexing error in page_items: the end + 1 slice bound includes one extra item beyond the requested page size.",
+        "matching": {
+          "line_tolerance": 1,
+          "min_text_similarity": 0.1,
+          "require_category_match": true,
+          "category_compatibility": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# Virtual environment (kept on D: inside the project folder)
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.streamlit/secrets.toml
+
+# Log files (the logs/ folder itself is kept)
+logs/*.log
+logs/*.log.*
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Saved benchmark run history (created at runtime; the folder itself is kept)
+benchmarks/results/*.json
+
+# Runtime SQLite database, journals, WAL/SHM files and temp artifacts
+# (the data/ folder itself is kept with a placeholder)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.db.tmp*
+data/*.sqlite
+data/*.sqlite3
+data/*.journal
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db.tmp*
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.project
+.settings/
+*.code-workspace

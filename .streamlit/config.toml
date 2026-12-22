@@ -1,0 +1,22 @@
+# Streamlit settings for ReviewGuard AI.
+# See https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[server]
+# Only accept connections from this computer. ReviewGuard AI is a local tool,
+# so the app should not be reachable from other machines on your network.
+address = "localhost"
+port = 8501
+# Re-run the app automatically when a source file is saved (handy while developing).
+runOnSave = true
+
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+font = "sans serif"
